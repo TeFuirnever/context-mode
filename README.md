@@ -1427,6 +1427,11 @@ Without hooks, one unrouted `curl` or Playwright snapshot can dump 56 KB into co
 
 See [`docs/platform-support.md`](docs/platform-support.md) for the full capability comparison.
 
+### Community integrations
+
+- **DeepSeek Harness** — [`dsh-context-mode-pure`](https://github.com/TeFuirnever/dsh-context-mode-pure) (community-maintained, unofficial). Runs the published context-mode npm package unmodified inside DeepSeek Harness: it starts context-mode's MCP server for the `ctx_*` tools and maps DSH `pwsh` / `bash` / `read` / `grep` / `web_fetch` calls onto context-mode's own Claude Code hook, so large tool results are stored and replaced by a one-line pointer the model reads back with `ctx_search`, and reads above the one-read limit are refused. Install with `dsh plugin add dsh-context-mode-pure`, then set `projectRoot` (and `storageDir`) in the profile's `cordis.patch.yml`. Tested on DeepSeek Harness 0.2.2 and 0.3.0; keeps its own index under `~/.dsh/context-mode`, separate from other context-mode installs.
+
+
 ## Utility Commands
 
 **Inside any AI session** — just type the command. The LLM calls the MCP tool automatically:
